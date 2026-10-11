@@ -1,13 +1,7 @@
 :host {
-  --jb-form-builder-surface: oklch(1 0 0);
-  --jb-form-builder-ink: oklch(0.28 0.055 255);
-  --jb-form-builder-muted: oklch(0.56 0.035 255);
-  --jb-form-builder-line: oklch(0.89 0.02 255);
-  --jb-form-builder-error: oklch(0.52 0.19 28);
   display: block;
   inline-size: 100%;
   min-inline-size: 0;
-  color: var(--jb-form-builder-ink);
 }
 
 [part~="form-container"],
@@ -40,6 +34,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: calc(1rem * var(--jb-form-spacing-scale, 1));
+  color: var(--jb-form-builder-ink, var(--jb-text-primary, var(--jb-content-primary)));
 }
 
 [part~="element"] {
@@ -63,6 +58,31 @@
   white-space: pre-wrap;
 }
 
+[part~="element"] > a[href] {
+  color: var(--jb-primary);
+}
+
+[part~="element"] > a[href]:hover {
+  color: var(--jb-primary-hover);
+}
+
+[part~="element"] > a[href]:active {
+  color: var(--jb-primary-pressed);
+}
+
+[part~="element"] > a[href]:focus-visible {
+  outline: 2px solid var(--jb-primary);
+  outline-offset: 2px;
+}
+
+[part~="element"] > :is(h2, h3, h4) {
+  margin: 0;
+}
+
+[part~="element"] > h2 { font-size: 1.5em; }
+[part~="element"] > h3 { font-size: 1.25em; }
+[part~="element"] > h4 { font-size: 1.125em; }
+
 [part~="element"] > img {
   display: block;
   block-size: auto;
@@ -82,7 +102,7 @@
 [part~="element"][data-element-type="jb-tab"] > jb-tab {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: calc(0.875rem * var(--jb-form-spacing-scale, 1));
+  gap: calc(1rem * var(--jb-form-spacing-scale, 1));
   min-inline-size: 0;
   inline-size: 100%;
 }
@@ -144,7 +164,7 @@ jb-tab[data-orientation="vertical"] > jb-tab-list {
 @media (max-width: 40rem) {
   [part~="element"][data-element-type="jb-tab"] > jb-tab[data-orientation="vertical"] {
     grid-template-columns: minmax(0, 1fr);
-    gap: calc(0.875rem * var(--jb-form-spacing-scale, 1));
+    gap: calc(1rem * var(--jb-form-spacing-scale, 1));
   }
 
   jb-tab[data-orientation="vertical"] > jb-tab-list {
@@ -162,27 +182,27 @@ jb-tab[data-orientation="vertical"] > jb-tab-list {
 [part~="loading"],
 [part~="error-summary"],
 [part~="element-error"] {
-  border-radius: 0.875rem;
+  border-radius: var(--jb-radius);
   corner-shape: squircle;
 }
 
 [part~="loading"] {
   padding: 1rem;
-  border: 0.0625rem solid var(--jb-form-builder-line);
-  color: var(--jb-form-builder-muted);
-  background: var(--jb-form-builder-surface);
+  border: 1px solid var(--jb-form-builder-line, var(--jb-neutral-9));
+  color: var(--jb-form-builder-muted, var(--jb-content-secondary));
+  background: var(--jb-form-builder-surface, var(--jb-surface-primary));
 }
 
 [part~="error-summary"] {
   margin-block-end: 1rem;
   padding: 1rem;
-  border: 0.0625rem solid
-    color-mix(in oklch, var(--jb-form-builder-error) 35%, transparent);
-  color: var(--jb-form-builder-error);
+  border: 1px solid
+    color-mix(in oklch, var(--jb-form-builder-error, var(--jb-red-contrast)) 35%, transparent);
+  color: var(--jb-form-builder-error, var(--jb-red-contrast));
   background: color-mix(
     in oklch,
-    var(--jb-form-builder-error) 7%,
-    var(--jb-form-builder-surface)
+    var(--jb-form-builder-error, var(--jb-red-contrast)) 7%,
+    var(--jb-form-builder-surface, var(--jb-surface-primary))
   );
 }
 
@@ -191,20 +211,20 @@ jb-tab[data-orientation="vertical"] > jb-tab-list {
 }
 
 [part~="error-summary"] ul {
-  margin: 0.65rem 0 0;
+  margin: 0.75rem 0 0;
   padding-inline-start: 1.25rem;
 }
 
 [part~="element-error"] {
   margin: 0;
-  padding: 0.85rem;
-  border: 0.0625rem dashed
-    color-mix(in oklch, var(--jb-form-builder-error) 45%, transparent);
-  color: var(--jb-form-builder-error);
+  padding: 0.75rem;
+  border: 1px dashed
+    color-mix(in oklch, var(--jb-form-builder-error, var(--jb-red-contrast)) 45%, transparent);
+  color: var(--jb-form-builder-error, var(--jb-red-contrast));
   background: color-mix(
     in oklch,
-    var(--jb-form-builder-error) 5%,
-    var(--jb-form-builder-surface)
+    var(--jb-form-builder-error, var(--jb-red-contrast)) 5%,
+    var(--jb-form-builder-surface, var(--jb-surface-primary))
   );
 }
 

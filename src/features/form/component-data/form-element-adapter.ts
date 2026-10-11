@@ -446,7 +446,7 @@ function applyToRuntime(target: RuntimeFormElement, element: JBFormElementV1, lo
     const lineType = element.props.lineType;
     const supportedLineTypes = new Set(["solid", "dashed", "dotted", "double", "none"]);
     target.style.border = "0";
-    target.style.borderBlockStart = `0.0625rem ${typeof lineType === "string" && supportedLineTypes.has(lineType) ? lineType : "solid"} var(--jb-form-builder-line)`;
+    target.style.borderBlockStart = `1px ${typeof lineType === "string" && supportedLineTypes.has(lineType) ? lineType : "solid"} var(--jb-form-builder-line, var(--jb-neutral-9))`;
     return;
   }
   if (element.type === "section-heading") {
@@ -509,7 +509,7 @@ function applyToRuntime(target: RuntimeFormElement, element: JBFormElementV1, lo
 
     const containerType = element.props.containerType;
     if (containerType === "rounded") {
-      target.style.borderRadius = "0.875rem";
+      target.style.borderRadius = "var(--jb-radius)";
     } else if (containerType === "circle") {
       target.style.aspectRatio = "1 / 1";
       target.style.borderRadius = "50%";
@@ -517,9 +517,9 @@ function applyToRuntime(target: RuntimeFormElement, element: JBFormElementV1, lo
     } else if (containerType === "framed") {
       target.style.boxSizing = "border-box";
       target.style.padding = "0.5rem";
-      target.style.border = "0.0625rem solid var(--jb-form-builder-line)";
-      target.style.borderRadius = "0.875rem";
-      target.style.background = "var(--jb-form-builder-surface)";
+      target.style.border = "1px solid var(--jb-form-builder-line, var(--jb-neutral-9))";
+      target.style.borderRadius = "var(--jb-radius)";
+      target.style.background = "var(--jb-form-builder-surface, var(--jb-surface-primary))";
     }
     return;
   }

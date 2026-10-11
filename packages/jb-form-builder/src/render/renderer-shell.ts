@@ -2,8 +2,10 @@ import type { FormIssue } from "../contract/form-issue";
 import rendererStyles from "../style.css?inline";
 import type { RendererDependency, RendererState } from "../types";
 import type { RendererShell } from "./types";
+import { registerDefaultVariables } from "jb-core/theme";
 
 export function createRendererShell(host: HTMLElement): RendererShell {
+  registerDefaultVariables();
   const root = host.shadowRoot ?? host.attachShadow({ mode: "open" });
   const stylesheet = document.createElement("style");
   // All design values remain authored in the adjacent pure CSS file. The build

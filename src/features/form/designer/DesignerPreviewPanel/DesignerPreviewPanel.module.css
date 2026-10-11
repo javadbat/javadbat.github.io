@@ -1,20 +1,20 @@
 .previewPanel {
   min-width: 0;
   display: grid;
-  grid-template-rows: 5.35rem minmax(0, 1fr);
+  grid-template-rows: 5.25rem minmax(0, 1fr);
   overflow: hidden;
-  background: #fff;
+  background: var(--jb-surface-primary);
 }
 
 .previewToolbar {
   min-width: 0;
-  padding: 0.85rem 2.25rem;
+  padding: 0.75rem 2.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  border-bottom: 0.0625rem solid var(--designer-line);
-  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--jb-neutral-9);
+  background: color-mix(in oklch, var(--jb-surface-primary) 96%, transparent);
 }
 
 .previewPicker,
@@ -25,8 +25,8 @@
 }
 
 .previewPicker > span {
-  color: #586383;
-  font-size: 0.9rem;
+  color: var(--jb-content-secondary);
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -37,7 +37,7 @@
 .previewViewportTabs {
   width: 20rem;
   display: block;
-  --jb-tab-list-background: #fbfcff;
+  --jb-tab-list-background: var(--jb-surface-primary);
 }
 
 .previewViewportTabs :global(jb-tab-list) {
@@ -49,7 +49,7 @@
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 0.0625rem solid var(--designer-line);
+  border: 1px solid var(--jb-neutral-9);
   corner-shape: squircle;
 }
 
@@ -59,8 +59,8 @@
   min-height: 0;
   overflow: auto;
   isolation: isolate;
-  color: var(--jb-text-primary, #101b48);
-  background: #fff9f9;
+  color: var(--jb-text-primary, var(--jb-content-primary));
+  background: var(--jb-surface-secondary);
 }
 
 .previewBackdrop {
@@ -88,18 +88,18 @@
   min-height: calc(100% - 2rem);
   margin-top: 1rem;
   padding: 4rem 2rem;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 0.8rem 2.4rem rgba(26, 39, 88, 0.15);
+  background: color-mix(in oklch, var(--jb-surface-primary) 72%, transparent);
+  box-shadow: 0 0.75rem 2.5rem color-mix(in oklch, var(--jb-content-primary) 15%, transparent);
 }
 
 .previewMobile {
   width: min(25rem, calc(100% - 2rem));
   min-height: calc(100% - 2rem);
   margin-top: 1rem;
-  border-radius: 1.4rem 1.4rem 0 0;
-  padding: 3rem 1.2rem;
-  background: rgba(255, 255,255, 0.72);
-  box-shadow: 0 0.8rem 2.4rem rgba(26, 39, 88, 0.15);
+  border-radius: var(--jb-radius-xl) var(--jb-radius-xl) 0 0;
+  padding: 3rem 1.25rem;
+  background: color-mix(in oklch, var(--jb-surface-primary) 72%, transparent);
+  box-shadow: 0 0.75rem 2.5rem color-mix(in oklch, var(--jb-content-primary) 15%, transparent);
 }
 
 .formPreview {
@@ -112,8 +112,8 @@
 }
 
 .emblem {
-  width: 5.2rem;
-  height: 5.2rem;
+  width: 5.25rem;
+  height: 5.25rem;
   margin: 0 auto 1.25rem;
   display: block;
   object-fit: contain;
@@ -122,7 +122,7 @@
 .formPreview h1 {
   margin: 0;
   color: inherit;
-  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  font-size: clamp(1.75rem, 3vw, 2.125rem);
   font-weight: 760;
   letter-spacing: -0.035em;
   line-height: 1.15;
@@ -131,9 +131,9 @@
 
 .formPreview > p {
   max-width: 29rem;
-  margin: 0.8rem auto 2.45rem;
-  color: color-mix(in srgb, currentColor 68%, white);
-  font-size: 0.96rem;
+  margin: 0.75rem auto 2.5rem;
+  color: color-mix(in oklch, currentColor 68%, var(--jb-surface-primary));
+  font-size: 1rem;
   line-height: 1.65;
   text-align: center;
 }
@@ -141,15 +141,15 @@
 .rendererWrap { width: 100%; }
 
 .rendererWrap jb-form-builder {
-  --jb-form-builder-ink: var(--jb-text-primary, #101b48);
+  --jb-form-builder-ink: var(--jb-text-primary, var(--jb-content-primary));
   --jb-form-builder-surface: transparent;
-  --jb-form-builder-line: #ced5e5;
+  --jb-form-builder-line: var(--jb-neutral-9);
 }
 
 .privacyNote {
-  margin-top: calc(1.45rem * var(--designer-spacing-scale, 1));
-  color: color-mix(in srgb, currentColor 54%, white);
-  font-size: 0.72rem;
+  margin-top: calc(1.5rem * var(--designer-spacing-scale, 1));
+  color: color-mix(in oklch, currentColor 54%, var(--jb-surface-primary));
+  font-size: 0.75rem;
   font-weight: 550;
   line-height: 1.5;
   text-align: center;
@@ -170,14 +170,14 @@
     grid-template-rows: auto minmax(0, 1fr);
   }
 
-  .previewToolbar { min-height: 4.6rem; }
+  .previewToolbar { min-height: 4.5rem; }
 }
 
 @media (max-width: 40rem) {
   .previewToolbar,
   .previewTools { flex-wrap: wrap; }
 
-  .previewToolbar { gap: 0.65rem; }
+  .previewToolbar { gap: 0.75rem; }
 
   .previewPicker,
   .previewPicker jb-select,
@@ -192,12 +192,12 @@
     min-height: 100%;
     margin: 0;
     border-radius: 0;
-    padding: 2.4rem 1rem;
+    padding: 2.5rem 1rem;
     box-shadow: none;
   }
 
-  .emblem { width: 4.2rem; height: 4.2rem; }
-  .formPreview h1 { font-size: 1.65rem; }
+  .emblem { width: 4.25rem; height: 4.25rem; }
+  .formPreview h1 { font-size: 1.625rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

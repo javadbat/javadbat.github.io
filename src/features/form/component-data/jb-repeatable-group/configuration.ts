@@ -8,9 +8,6 @@ export const componentConfiguration = configuration(
       minItems: 1,
       maxItems: 10,
       allowAdd: false,
-      itemBackground: "#f8fafc",
-      itemBackgroundHover: "#eef4ff",
-      itemBorderColor: "#d9e2f0",
       itemBorderType: "solid",
     },
     [
@@ -29,4 +26,3 @@ export const componentConfiguration = configuration(
       ]),
     ],
   );
-

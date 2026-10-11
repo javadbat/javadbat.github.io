@@ -14,7 +14,7 @@ describe("form element adapter runtime assignment", () => {
 
     entry.applyToRuntime(target, element, "en");
 
-    expect(target.style.borderBlockStart).toBe("0.0625rem dashed var(--jb-form-builder-line)");
+    expect(target.style.borderBlockStart).toBe("1px dashed var(--jb-form-builder-line, var(--jb-neutral-9))");
   });
 
   it.each([

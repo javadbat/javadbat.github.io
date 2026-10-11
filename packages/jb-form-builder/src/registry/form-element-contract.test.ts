@@ -205,7 +205,7 @@ describe("JB element registry adapters", () => {
     expect(image.getAttribute("src")).toBe("https://example.com/hero.jpg");
     expect(image.getAttribute("alt")).toBe("Hero");
     expect(image.style.inlineSize).toBe("28rem");
-    expect(image.style.borderRadius).toBe("0.875rem");
+    expect(image.style.borderRadius).toBe("var(--jb-radius)");
     expect(image.style.aspectRatio).toBe("16 / 9");
     expect(image.style.objectFit).toBe("cover");
     expect(image.style.objectPosition).toBe("top");

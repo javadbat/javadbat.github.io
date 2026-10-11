@@ -212,9 +212,9 @@ function renderRepeatableGroup(wrapper: HTMLElement, element: JBRepeatableGroupE
   const minItems = repeatableNumber(element, "minItems", 1);
   const maxItems = Math.max(minItems, repeatableNumber(element, "maxItems", 10));
   const initialCount = Math.min(maxItems, Math.max(minItems, repeatableNumber(element, "repeatCount", minItems)));
-  const itemBackground = repeatableText(element, "itemBackground", "#f8fafc");
-  const itemBackgroundHover = repeatableText(element, "itemBackgroundHover", "#eef4ff");
-  const itemBorderColor = repeatableText(element, "itemBorderColor", "#d9e2f0");
+  const itemBackground = repeatableText(element, "itemBackground", "var(--jb-surface-secondary)");
+  const itemBackgroundHover = repeatableText(element, "itemBackgroundHover", "var(--jb-primary-subtle)");
+  const itemBorderColor = repeatableText(element, "itemBorderColor", "var(--jb-neutral-9)");
   const configuredBorderType = repeatableText(element, "itemBorderType", "solid");
   const itemBorderType = ["solid", "dashed", "dotted", "none"].includes(configuredBorderType) ? configuredBorderType : "solid";
   const group = document.createElement("jb-repeatable-group");
@@ -250,7 +250,7 @@ function renderRepeatableGroup(wrapper: HTMLElement, element: JBRepeatableGroupE
     item.dataset.repeatableItem = String(instances.children.length + 1);
     item.style.backgroundColor = itemBackground;
     item.style.border = itemBorderType === "none" ? "none" : `1px ${itemBorderType} ${itemBorderColor}`;
-    item.style.borderRadius = "0.85rem";
+    item.style.borderRadius = "var(--jb-radius)";
     item.style.padding = "1rem";
     item.style.transition = "background-color 160ms ease, border-color 160ms ease";
     item.addEventListener("mouseenter", () => { item.style.backgroundColor = itemBackgroundHover; });
