@@ -376,10 +376,8 @@
     }
 
   .headerActions > .saveButton {
-      --jb-button-height: 2.75rem;
-      --jb-button-height-sm: 2.75rem;
+      block-size: 2.75rem;
       inline-size: 2.75rem;
-      min-inline-size: 2.75rem;
     }
 
   .headerActions > .saveButton[data-mobile-hidden="true"] {
@@ -394,8 +392,8 @@
     }
 
   .mobilePreviewButton :global(jb-button) {
-      --jb-button-height: 2.75rem;
-      --jb-button-height-sm: 2.75rem;
+      block-size: 2.75rem;
+      inline-size: 2.75rem;
     }
    }
 

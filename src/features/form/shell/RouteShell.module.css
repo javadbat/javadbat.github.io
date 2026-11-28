@@ -571,10 +571,9 @@
   }
 
   .previewNavButton {
-    --jb-button-height-sm: 2.75rem;
-    --jb-button-inline-padding-sm: 0;
+    block-size: 2.75rem;
     inline-size: 2.75rem;
-    min-inline-size: 2.75rem;
+    --jb-button-inline-padding-sm: 0;
   }
 
   .previewNavButton > span {

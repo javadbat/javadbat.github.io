@@ -185,6 +185,7 @@ export class BuilderStore {
 
   /** Deletes a corrupt source record through the persistence recovery workflow. */
   async deleteCorruptRecord(slug?: string): Promise<boolean> {
+    debugger;
     return this.persistence.deleteCorruptRecord(slug);
   }
 

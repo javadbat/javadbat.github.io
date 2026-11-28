@@ -438,7 +438,7 @@
 .cardActions {
   display: grid;
   width: 11rem;
-  grid-template-columns: repeat(auto-fit, minmax(0, 2rem));
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 0.25rem;
   justify-content: flex-end;
   padding: 0.25rem;
