@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { createEmptyFormDocument } from "../../domain/form-document";
 import { BuilderStore } from "./BuilderStore";
-
+import {useInstance} from 'jb-core/react'
 /** React boundary carrying the one builder business store for a component tree. */
 const BuilderStoreContext = createContext<BuilderStore | null>(null);
 
@@ -21,8 +21,7 @@ interface BuilderStoreProviderProps {
 /** Provides one stable builder store, with optional injection for isolated tests and stories. */
 export function BuilderStoreProvider({ children, value, initialLocale = "en" }: BuilderStoreProviderProps) {
   /** Lazily created production store retained for the provider's lifetime. */
-  const [localStore] = useState(() => new BuilderStore(createEmptyFormDocument(initialLocale)));
-
+  const localStore = useInstance(BuilderStore,[createEmptyFormDocument(initialLocale)])
   return <BuilderStoreContext.Provider value={value ?? localStore}>{children}</BuilderStoreContext.Provider>;
 }
 

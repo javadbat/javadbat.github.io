@@ -8,7 +8,6 @@ import { useBuilderStore } from "../store/BuilderStoreContext";
 import styles from "./BuilderStatusScreen.module.css";
 
 interface BuilderStatusScreenProps {
-
   slug?: string;
 }
 
@@ -50,6 +49,7 @@ export const BuilderStatusScreen = observer(function BuilderStatusScreen({ slug 
             disabled={busy}
             variant="outline"
             onClick={() => {
+              debugger;
               if (!window.confirm(t("deleteCorruptFormConfirm"))) return;
               setActionError(null);
               setBusy(true);

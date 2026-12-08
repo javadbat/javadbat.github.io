@@ -30,6 +30,7 @@ function success<T>(value: T): Result<T, StorageIssue> {
 
 /** Builds a structured repository failure with optional platform and document-validation detail. */
 function failure<T = never>(code: StorageIssue["code"], message: string, options: Pick<StorageIssue, "cause" | "formIssues"> = {}): Result<T, StorageIssue> {
+  console.error("Fail error",{ code, message, ...options })
   return { ok: false, error: { code, message, ...options } };
 }
 

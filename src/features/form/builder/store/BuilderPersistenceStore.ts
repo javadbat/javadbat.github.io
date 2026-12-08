@@ -52,6 +52,7 @@ export class BuilderPersistenceStore {
 
   /** Deletes a corrupt or incompatible source record so the user can restart safely. */
   async deleteCorruptRecord(slug?: string): Promise<boolean> {
+    debugger;
     if (this.storageIssue?.code !== "corrupt-record" && this.storageIssue?.code !== "incompatible-record") return false;
     /** Deletion outcome for either the named source record or current draft. */
     const result = slug ? await this.repository.deleteNamedFormBySlug(slug) : await this.repository.deleteCurrentDraft();
