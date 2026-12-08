@@ -57,6 +57,7 @@ export class BuilderPersistenceStore {
     /** Deletion outcome for either the named source record or current draft. */
     const result = slug ? await this.repository.deleteNamedFormBySlug(slug) : await this.repository.deleteCurrentDraft();
     if (!result.ok) {
+      console.error("load-error",result);
       runInAction(() => this.setStorageError(result.error, "load-error"));
       return false;
     }
